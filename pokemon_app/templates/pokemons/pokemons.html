@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid text-center">
+
+    <h1>Lista de Pokemons</h1>
+
+    {% if message %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endif %}
+
+    <a class="btn btn-primary" href="{% url 'pokemon_create' %}">
+        Insertar Pokemon
+    </a>
+    <a class="btn btn-warning" href="{% url 'pokemon_load' %}">
+        Listar Pokemons
+    </a>
+
+    <div class="d-flex flex-wrap justify-content-center gap-5 mt-4">
+
+        {% for pokemon in pokemons %}
+
+        <div class="card" style="width: 18rem;">
+            <img src="{{ pokemon.image }}" class="card-img-top img-fluid p-3" alt="{{ pokemon.name }}"
+                style="height: 200px; width: fit-content; margin: auto">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <h5 class="card-title">{{ pokemon.name }}</h5>
+                <p class="card-text">Altura: {{ pokemon.height }} | Peso: {{ pokemon.weight }}</p>
+                <a class="btn btn-primary" href="{% url 'pokemon_details' pokemon.id %}">
+                    Ver Detalles
+                </a>
+                <a class="btn btn-success" href="{% url 'pokemon_update' pokemon.id %}">
+                    Editar
+                </a>
+                <a class="btn btn-danger" href="{% url 'pokemon_delete' pokemon.id %}">
+                    Eliminar
+                </a>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

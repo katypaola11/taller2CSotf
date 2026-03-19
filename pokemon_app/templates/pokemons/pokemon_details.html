@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ pokemon.name }}
+{% endblock title %}
+
+{% block content %}
+<div class="container text-center">
+
+    <h1>{{ pokemon.name }}</h1>
+
+    <div class="row mt-4">
+
+        <!-- Columna para la imagen -->
+        <div class="col-md-6">
+            <img
+                src="{{ pokemon.image }}"
+                alt="{{ pokemon.name }}"
+                class="img-fluid rounded shadow-sm"
+            />
+        </div>
+
+        <!-- Columna para la información -->
+        <div class="col-md-6 text-start">
+            <p><strong>Altura:</strong> {{ pokemon.height }}</p>
+            <p><strong>Peso:</strong> {{ pokemon.weight }}</p>
+
+            <hr>
+            <h5>Estadísticas</h5>
+            <p><strong>HP:</strong> {{ pokemon.hp }}</p>
+            <p><strong>Ataque:</strong> {{ pokemon.attack }}</p>
+            <p><strong>Defensa:</strong> {{ pokemon.defense }}</p>
+
+            <hr>
+            <h5>Habilidades</h5>
+            <p>{{ pokemon.abilities }}</p>
+
+            <hr>
+            <h5>Movimientos</h5>
+            <p>{{ pokemon.moves }}</p>
+
+            <a
+                href="{% url 'pokemons' %}"
+                class="btn btn-primary mt-3"
+            >
+                Volver a la vista
+            </a>
+        </div>
+
+    </div>
+
+</div>
+{% endblock content %}
