@@ -2,7 +2,7 @@ import requests
 
 from ..models import Pokemon
 
-API_URL = "https://pokeapi.co/api/v2/pokemon"
+API_URL = "https://pokeapi.co/api/v2/pokemon?limit=100"
 
 
 def get_pokemons() -> list:

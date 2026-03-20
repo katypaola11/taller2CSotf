@@ -5,14 +5,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Pokemons{% endblock %}</title>
+    <title>{% block title %}Pokédex{% endblock %}</title>
+
     {% bootstrap_css %}
     {% bootstrap_javascript %}
 </head>
 <body>
-    <div class="container text-center">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="{% url 'pokemons' %}">
+                Pokédex
+            </a>
+
+            <div class="d-flex gap-2">
+                <a class="btn btn-primary" href="{% url 'pokemon_create' %}">
+                    Crear
+                </a>
+                <a class="btn btn-secondary" href="{% url 'pokemons' %}">
+                    Inicio
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <div class="container py-4">
         {% block content %}
         {% endblock content %}
     </div>
+
 </body>
 </html>
